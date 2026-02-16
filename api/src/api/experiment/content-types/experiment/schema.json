@@ -1,0 +1,132 @@
+{
+  "kind": "collectionType",
+  "collectionName": "experiments",
+  "info": {
+    "singularName": "experiment",
+    "pluralName": "experiments",
+    "displayName": "Experiment",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "_softDeletedAt": {
+      "type": "datetime",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "_softDeletedById": {
+      "type": "integer",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "_softDeletedByType": {
+      "type": "string",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "default",
+        "loading",
+        "pending",
+        "stopping",
+        "stopped",
+        "queued",
+        "preparing",
+        "success",
+        "success_new",
+        "warning",
+        "error"
+      ],
+      "default": "default"
+    },
+    "favourite": {
+      "type": "boolean",
+      "default": false
+    },
+    "script": {
+      "type": "richtext"
+    },
+    "parent": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::experiment.experiment"
+    },
+    "logs": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::log.log",
+      "mappedBy": "experiment"
+    },
+    "results": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::experiment-result.experiment-result",
+      "mappedBy": "experiment"
+    },
+    "folder": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::experiment-folder.experiment-folder",
+      "inversedBy": "experiments"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "default": "New Experiment"
+    },
+    "evaluation": {
+      "type": "integer"
+    },
+    "invalidDesigns": {
+      "type": "integer"
+    },
+    "scriptStartTime": {
+      "type": "datetime"
+    },
+    "scriptEndTime": {
+      "type": "datetime"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "script",
+        "result"
+      ],
+      "default": "script"
+    },
+    "format": {
+      "displayName": "format",
+      "type": "component",
+      "repeatable": true,
+      "component": "setting.format"
+    },
+    "sort": {
+      "type": "component",
+      "repeatable": true,
+      "component": "setting.format-order"
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "experiments"
+    },
+    "user_analytic": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::user-analytic.user-analytic",
+      "inversedBy": "experiments"
+    }
+  }
+}

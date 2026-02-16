@@ -1,0 +1,112 @@
+{
+	"key": "plugin_content_manager_configuration_components::setting.format-order",
+	"value": {
+		"uid": "setting.format-order",
+		"settings": {
+			"bulkable": true,
+			"filterable": true,
+			"searchable": true,
+			"pageSize": 10,
+			"mainField": "alternative",
+			"defaultSortBy": "alternative",
+			"defaultSortOrder": "ASC"
+		},
+		"metadatas": {
+			"id": {
+				"edit": {},
+				"list": {
+					"label": "id",
+					"searchable": false,
+					"sortable": false
+				}
+			},
+			"alternative": {
+				"edit": {
+					"label": "alternative",
+					"description": "",
+					"placeholder": "",
+					"visible": true,
+					"editable": true
+				},
+				"list": {
+					"label": "alternative",
+					"searchable": true,
+					"sortable": true
+				}
+			},
+			"order": {
+				"edit": {
+					"label": "order",
+					"description": "",
+					"placeholder": "",
+					"visible": true,
+					"editable": true
+				},
+				"list": {
+					"label": "order",
+					"searchable": true,
+					"sortable": true
+				}
+			},
+			"column": {
+				"edit": {
+					"label": "column",
+					"description": "",
+					"placeholder": "",
+					"visible": true,
+					"editable": true
+				},
+				"list": {
+					"label": "column",
+					"searchable": true,
+					"sortable": true
+				}
+			},
+			"rows": {
+				"edit": {
+					"label": "rows",
+					"description": "",
+					"placeholder": "",
+					"visible": true,
+					"editable": true
+				},
+				"list": {
+					"label": "rows",
+					"searchable": false,
+					"sortable": false
+				}
+			}
+		},
+		"layouts": {
+			"list": ["id", "alternative", "order", "column"],
+			"edit": [
+				[
+					{
+						"name": "alternative",
+						"size": 6
+					},
+					{
+						"name": "order",
+						"size": 4
+					}
+				],
+				[
+					{
+						"name": "column",
+						"size": 4
+					}
+				],
+				[
+					{
+						"name": "rows",
+						"size": 12
+					}
+				]
+			]
+		},
+		"isComponent": true
+	},
+	"type": "object",
+	"environment": null,
+	"tag": null
+}

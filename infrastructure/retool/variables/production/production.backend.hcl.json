@@ -1,0 +1,8 @@
+{
+	"workspaces": [
+		{
+			"name": "choic-production-retool"
+		}
+	],
+	"organization": "choice-metrics"
+}

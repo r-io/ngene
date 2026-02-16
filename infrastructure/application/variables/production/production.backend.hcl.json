@@ -1,0 +1,8 @@
+{
+	"workspaces": [
+		{
+			"name": "choic-production-ngene"
+		}
+	],
+	"organization": "choice-metrics"
+}

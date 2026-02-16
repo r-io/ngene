@@ -1,0 +1,86 @@
+{
+  "kind": "collectionType",
+  "collectionName": "account_licenses",
+  "info": {
+    "singularName": "account-license",
+    "pluralName": "account-licenses",
+    "displayName": "Account License",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "_softDeletedAt": {
+      "type": "datetime",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "_softDeletedById": {
+      "type": "integer",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "_softDeletedByType": {
+      "type": "string",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "account": {
+      "type": "enumeration",
+      "enum": [
+        "Regular",
+        "Academic",
+        "Team",
+        "Classroom"
+      ]
+    },
+    "license": {
+      "type": "enumeration",
+      "enum": [
+        "Standard",
+        "Basic",
+        "Advanced",
+        "Classroom"
+      ]
+    },
+    "period": {
+      "type": "enumeration",
+      "enum": [
+        "WEEKLY_1",
+        "WEEKLY_2",
+        "MONTHLY_1",
+        "MONTHLY_2",
+        "MONTHLY_3",
+        "MONTHLY_6",
+        "YEARLY_1",
+        "YEARLY_3"
+      ]
+    },
+    "price": {
+      "type": "decimal"
+    },
+    "user_licenses": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::user-license.user-license",
+      "mappedBy": "account_license"
+    },
+    "stripe_price_id": {
+      "type": "string"
+    },
+    "price_label": {
+      "type": "string"
+    },
+    "duration_in_days": {
+      "type": "integer"
+    }
+  }
+}

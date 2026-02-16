@@ -1,0 +1,84 @@
+@import '@umakantp/react-date-range/dist/styles.css';
+@import '@umakantp/react-date-range/dist/theme/default.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	@font-face {
+		font-family: 'AlwynNewRounded';
+		src: url('fonts/AlwynNewRounded-Regular.ttf') format('truetype');
+	}
+	@font-face {
+		font-family: 'Inter';
+		src: url('fonts/Inter-Regular.ttf') format('truetype');
+	}
+	@font-face {
+		font-family: 'Inter-Thin';
+		src: url('fonts/Inter-Thin.ttf') format('truetype');
+	}
+	@font-face {
+		font-family: 'Inter-Bold';
+		src: url('fonts/Inter-Bold.ttf') format('truetype');
+	}
+}
+
+.hidden-scrollbar {
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+
+.hidden-scrollbar::-webkit-scrollbar {
+	display: none;
+	width: 0 !important;
+}
+
+.coloured-scrollbar {
+	scrollbar-color: #ed2820 #dbdcde;
+}
+.coloured-scrollbar::-webkit-scrollbar {
+	width: 11px;
+}
+.coloured-scrollbar::-webkit-scrollbar-track {
+	background: #dbdcde;
+}
+.coloured-scrollbar::-webkit-scrollbar-thumb {
+	background-color: #ed2820;
+	border-radius: 6px;
+	border: 3px solid #ed2820;
+}
+
+* {
+	scrollbar-width: thin;
+	scrollbar-color: #ed2820 transparent;
+}
+
+/* Works on Chrome, Edge, and Safari */
+
+*::-webkit-scrollbar {
+	height: 10px;
+	width: 4px;
+}
+
+*::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+	background-color: #ed2820;
+	border-radius: 20px;
+}
+
+.line-clamp-3 {
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+}
+
+/* Prevent word breaking and move long words to the next line */
+.no-word-break {
+	word-break: keep-all;
+	overflow-wrap: normal;
+}

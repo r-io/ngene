@@ -1,0 +1,57 @@
+name: project-name
+
+proxy:
+  appserver:
+    - project-name-api.lndo.site:1337
+  # frontend:
+  #   - sq.lndo.site:3000
+
+
+services:
+  appserver:
+    type: node:16
+    restart: always
+    ssl: true
+    port: 1337
+    globals:
+      npm: latest
+      sqlite3: latest
+    build:
+      - cd api && npm install
+    run:
+      - cd api && npm run strapi admin:create -- --firstname=4m --lastname=user --email=test@example.com --password=Password1234
+    command: cd api && npm run develop
+  # database:
+  #   type: mariadb:10.5
+  #   creds:
+  #     user: mysql
+  #     password: mysql
+  #     database: mysql
+  # frontend:
+  #   type: node:16
+  #   ssl: true
+  #   port: 3000
+  #   globals:
+  #     npm: latest
+  #   # build:
+  #     # - cd frontend && npm ci
+  #   # command: cd frontend && npm run develop
+    mailhog:
+      type: mailhog
+  terraform:
+    type: compose
+    services:
+        image: hashicorp/terraform:1.2.4
+        command: tail -f /dev/null
+    volumes:
+        my-volume:
+    overrides:
+      environment:
+        AWS_SHARED_CREDENTIALS_FILE: "/user/.aws/credentials"
+tooling:
+    terraform:
+      service: terraform
+    yarn:
+      service: appserver
+    npx:
+      service: appserver

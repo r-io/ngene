@@ -1,0 +1,97 @@
+{
+  "kind": "collectionType",
+  "collectionName": "user_licenses",
+  "info": {
+    "singularName": "user-license",
+    "pluralName": "user-licenses",
+    "displayName": "User License",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "_softDeletedAt": {
+      "type": "datetime",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "_softDeletedById": {
+      "type": "integer",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "_softDeletedByType": {
+      "type": "string",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "account_license": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::account-license.account-license",
+      "inversedBy": "user_licenses"
+    },
+    "start_date": {
+      "type": "date"
+    },
+    "expiry_date": {
+      "type": "date"
+    },
+    "license_number": {
+      "type": "string",
+      "unique": true
+    },
+    "license_name": {
+      "type": "string"
+    },
+    "admin": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "user_licenses_admin"
+    },
+    "member": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "user_licenses_member"
+    },
+    "school_name": {
+      "type": "string"
+    },
+    "payment_intent": {
+      "type": "string"
+    },
+    "pending_confirmation_user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user",
+      "mappedBy": "pending_confirmation_license"
+    },
+    "comment": {
+      "type": "text"
+    },
+    "stripe_invoice": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::stripe-invoice.stripe-invoice",
+      "inversedBy": "user_licenses"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "active",
+        "unassigned",
+        "expired"
+      ]
+    }
+  }
+}

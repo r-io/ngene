@@ -1,0 +1,50 @@
+{
+  "kind": "singleType",
+  "collectionName": "cluster_settings",
+  "info": {
+    "singularName": "cluster-setting",
+    "pluralName": "cluster-settings",
+    "displayName": "Cluster Setting",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "_softDeletedAt": {
+      "type": "datetime",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "_softDeletedById": {
+      "type": "integer",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "_softDeletedByType": {
+      "type": "string",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "user_count_timeout": {
+      "type": "integer",
+      "required": true,
+      "min": 1,
+      "max": 720,
+      "default": 1,
+      "unique": true
+    },
+    "user_cleanup_window": {
+      "type": "integer",
+      "required": true,
+      "default": 2
+    }
+  }
+}

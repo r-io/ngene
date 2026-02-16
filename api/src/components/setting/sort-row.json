@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_experiment_sort_rows",
+  "info": {
+    "displayName": "Sort Row",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "attribute": {
+      "type": "string"
+    },
+    "order": {
+      "type": "integer"
+    }
+  }
+}

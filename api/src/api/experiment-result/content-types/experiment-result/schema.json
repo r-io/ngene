@@ -1,0 +1,52 @@
+{
+  "kind": "collectionType",
+  "collectionName": "experiment_results",
+  "info": {
+    "singularName": "experiment-result",
+    "pluralName": "experiment-results",
+    "displayName": "Experiment Result",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "experiment": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::experiment.experiment",
+      "inversedBy": "results"
+    },
+    "data": {
+      "type": "json"
+    },
+    "evaluation": {
+      "type": "integer"
+    },
+    "efficiency": {
+      "type": "float"
+    },
+    "_softDeletedAt": {
+      "type": "datetime",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "_softDeletedById": {
+      "type": "integer",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "_softDeletedByType": {
+      "type": "string",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    }
+  }
+}

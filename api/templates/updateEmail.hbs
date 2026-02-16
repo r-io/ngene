@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang='en'>
+	<head>
+		<meta charset='UTF-8' />
+		<meta http-equiv='X-UA-Compatible' content='IE=edge' />
+		<meta http-equiv='Content-Type' content='text/html; charset=utf-8' />
+		<meta name='viewport' content='width=device-width' />
+		<link
+			href='https://fonts.googleapis.com/css?family=Lato:300,400,700|Teko:500'
+			rel='stylesheet'
+		/>
+		<title>{{subject}}</title>
+	</head>
+
+	<div class='bg-white body'>
+		<table
+			align='center'
+			class='container header float-center'
+			style='margin:0 auto;background:#fff;border-collapse:collapse;border-spacing:0;float:none;margin:0 auto;padding:0 8px; padding-top: 24px;vertical-align:top;width:800px'
+		>
+			<tbody>
+				<tr>
+					<td>
+						<table class='table'>
+							<tbody>
+								<tr>
+									<td class='pt-4'>
+										<p>Dear {{name}},</p>
+										<br />
+										<p>
+											We have received a request to change your Ngene account email from {{currentEmail}} to {{newEmail}}.
+										</p>
+										<p>
+											To complete this change please click the link below to confirm:
+										</p>
+										<br />
+										<p>
+											<a href='{{{confirmationUrl}}}'>
+												Confirm email update
+											</a>
+										</p>
+										<br />
+										<p>
+											If you did not request this change, please ignore this email or contact our support team.
+										</p>
+										<p>
+											This link is valid for 24 hours and can only be used once.
+										</p>
+										<br />
+										<p>
+											Regards,
+										</p>
+										<p>
+											The ChoiceMetrics Team
+										</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<br />
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</html> 

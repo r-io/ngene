@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_experiment_format_orders",
+  "info": {
+    "displayName": "Sort",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "alternative": {
+      "type": "string"
+    },
+    "order": {
+      "type": "integer"
+    },
+    "column": {
+      "type": "integer"
+    },
+    "rows": {
+      "type": "component",
+      "repeatable": true,
+      "component": "setting.sort-row"
+    }
+  }
+}

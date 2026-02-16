@@ -1,0 +1,36 @@
+{
+  "kind": "collectionType",
+  "collectionName": "demo_experiments",
+  "info": {
+    "singularName": "demo-experiment",
+    "pluralName": "demo-experiments",
+    "displayName": "Demo Experiment",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "script": {
+      "type": "text"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "script",
+        "design",
+        "csv"
+      ]
+    },
+    "demo_folder": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::demo-folder.demo-folder",
+      "inversedBy": "demo_experiments"
+    }
+  }
+}

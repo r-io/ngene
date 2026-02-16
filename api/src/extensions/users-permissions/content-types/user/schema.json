@@ -1,0 +1,147 @@
+{
+  "kind": "collectionType",
+  "collectionName": "up_users",
+  "info": {
+    "name": "user",
+    "description": "",
+    "singularName": "user",
+    "pluralName": "users",
+    "displayName": "User"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "username": {
+      "type": "string",
+      "minLength": 3,
+      "unique": true,
+      "configurable": false,
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "minLength": 6,
+      "configurable": false,
+      "required": true
+    },
+    "provider": {
+      "type": "string",
+      "configurable": false
+    },
+    "password": {
+      "type": "password",
+      "minLength": 6,
+      "configurable": false,
+      "private": true
+    },
+    "resetPasswordToken": {
+      "type": "string",
+      "configurable": false,
+      "private": true
+    },
+    "confirmationToken": {
+      "type": "string",
+      "configurable": false,
+      "private": true
+    },
+    "confirmed": {
+      "type": "boolean",
+      "default": false,
+      "configurable": false
+    },
+    "blocked": {
+      "type": "boolean",
+      "default": false,
+      "configurable": false
+    },
+    "role": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.role",
+      "inversedBy": "users",
+      "configurable": false
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "projects": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::project.project",
+      "inversedBy": "users"
+    },
+    "firstName": {
+      "type": "string",
+      "required": true
+    },
+    "lastName": {
+      "type": "string",
+      "required": true
+    },
+    "country": {
+      "type": "string"
+    },
+    "contactNumber": {
+      "type": "string"
+    },
+    "dateOfLastPasswordUpdate": {
+      "type": "datetime"
+    },
+    "user_licenses_admin": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::user-license.user-license",
+      "mappedBy": "admin"
+    },
+    "user_licenses_member": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::user-license.user-license",
+      "mappedBy": "member"
+    },
+    "pending_confirmation_license": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::user-license.user-license",
+      "inversedBy": "pending_confirmation_user"
+    },
+    "billingAddress": {
+      "type": "component",
+      "repeatable": false,
+      "component": "user.billing-address"
+    },
+    "billingDetails": {
+      "type": "component",
+      "repeatable": false,
+      "component": "user.billing-details"
+    },
+    "experiments": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::experiment.experiment",
+      "mappedBy": "users_permissions_user"
+    },
+    "user_analytic": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::user-analytic.user-analytic",
+      "mappedBy": "users_permissions_user"
+    },
+    "heartbeat": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::heartbeat.heartbeat",
+      "mappedBy": "users_permissions_user"
+    },
+    "previousEmail": {
+      "type": "email",
+      "private": false
+    },
+    "stripeCustomerId": {
+      "type": "string",
+      "private": false
+    }
+  }
+}

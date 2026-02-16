@@ -1,0 +1,60 @@
+{
+  "kind": "collectionType",
+  "collectionName": "stripe_invoices",
+  "info": {
+    "singularName": "stripe-invoice",
+    "pluralName": "stripe-invoices",
+    "displayName": "Stripe Invoices",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "_softDeletedAt": {
+      "type": "datetime",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "_softDeletedById": {
+      "type": "integer",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "_softDeletedByType": {
+      "type": "string",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "payment_intent": {
+      "type": "string",
+      "unique": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "draft",
+        "open",
+        "paid",
+        "uncollectible",
+        "void"
+      ]
+    },
+    "invoice_url": {
+      "type": "string"
+    },
+    "user_licenses": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::user-license.user-license",
+      "mappedBy": "stripe_invoice"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+<svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_7598_61422)">
+<path d="M14.4275 2.92653L13.5742 2.0732C13.4992 1.99741 13.4099 1.93725 13.3115 1.89619C13.2131 1.85513 13.1075 1.83398 13.0008 1.83398C12.8942 1.83398 12.7886 1.85513 12.6902 1.89619C12.5918 1.93725 12.5025 1.99741 12.4275 2.0732L1.57418 12.9265C1.49839 13.0015 1.43822 13.0908 1.39716 13.1893C1.3561 13.2877 1.33496 13.3932 1.33496 13.4999C1.33496 13.6065 1.3561 13.7121 1.39716 13.8105C1.43822 13.9089 1.49839 13.9982 1.57418 14.0732L2.42751 14.9265C2.50206 15.0031 2.5912 15.064 2.68967 15.1056C2.78815 15.1472 2.89395 15.1686 3.00084 15.1686C3.10773 15.1686 3.21354 15.1472 3.31201 15.1056C3.41049 15.064 3.49963 15.0031 3.57418 14.9265L14.4275 4.0732C14.5041 3.99865 14.565 3.90951 14.6066 3.81104C14.6482 3.71256 14.6696 3.60676 14.6696 3.49987C14.6696 3.39298 14.6482 3.28717 14.6066 3.1887C14.565 3.09022 14.5041 3.00108 14.4275 2.92653V2.92653Z" stroke="#343B48" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.33301 5.16675L11.333 7.16675" stroke="#343B48" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M3.33301 4.5V7.16667" stroke="#343B48" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.667 9.83325V12.4999" stroke="#343B48" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.66699 1.83325V3.16659" stroke="#343B48" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.66667 5.83325H2" stroke="#343B48" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.9997 11.1667H11.333" stroke="#343B48" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.33333 2.5H6" stroke="#343B48" stroke-width="0.833333" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_7598_61422">
+<rect width="16" height="16" fill="white" transform="translate(0 0.5)"/>
+</clipPath>
+</defs>
+</svg>

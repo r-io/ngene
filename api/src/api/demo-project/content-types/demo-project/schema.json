@@ -1,0 +1,25 @@
+{
+  "kind": "collectionType",
+  "collectionName": "demo_projects",
+  "info": {
+    "singularName": "demo-project",
+    "pluralName": "demo-projects",
+    "displayName": "Demo Project",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "demo_folders": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::demo-folder.demo-folder",
+      "mappedBy": "demo_project"
+    }
+  }
+}

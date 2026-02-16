@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "demo_folders",
+  "info": {
+    "singularName": "demo-folder",
+    "pluralName": "demo-folders",
+    "displayName": "Demo Folder",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string"
+    },
+    "demo_experiments": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::demo-experiment.demo-experiment",
+      "mappedBy": "demo_folder"
+    },
+    "demo_project": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::demo-project.demo-project",
+      "inversedBy": "demo_folders"
+    }
+  }
+}

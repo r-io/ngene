@@ -1,0 +1,58 @@
+{
+  "kind": "collectionType",
+  "collectionName": "user_analytics",
+  "info": {
+    "singularName": "user-analytic",
+    "pluralName": "user-analytics",
+    "displayName": "User Analytic",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "_softDeletedAt": {
+      "type": "datetime",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "_softDeletedById": {
+      "type": "integer",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "_softDeletedByType": {
+      "type": "string",
+      "configurable": false,
+      "writable": false,
+      "visible": false,
+      "private": true
+    },
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "user_analytic"
+    },
+    "cpu_week_hours": {
+      "type": "decimal"
+    },
+    "cpu_month_hours": {
+      "type": "decimal"
+    },
+    "cpu_year_hours": {
+      "type": "decimal"
+    },
+    "experiments": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::experiment.experiment",
+      "mappedBy": "user_analytic"
+    }
+  }
+}

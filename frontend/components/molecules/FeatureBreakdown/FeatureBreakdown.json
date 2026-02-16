@@ -1,0 +1,210 @@
+[
+	{
+		"id": 1,
+		"label": "Online manual",
+		"basic": true,
+		"standard": true,
+		"advanced": true,
+		"tooltip": "Extensive manual explaining Ngene scripts and the essentials of choice experiments"
+	},
+	{
+		"id": 2,
+		"label": "Online forum",
+		"basic": true,
+		"standard": true,
+		"advanced": true,
+		"tooltip": "Access to discussion board about choice experiments and Ngene scripts, moderated by ChoiceMetrics"
+	},
+	{
+		"id": 3,
+		"label": "Import from Excel",
+		"basic": true,
+		"standard": true,
+		"advanced": true,
+		"tooltip": "Upload a user-created experimental design"
+	},
+	{
+		"id": 4,
+		"label": "Export to Excel",
+		"basic": true,
+		"standard": true,
+		"advanced": true,
+		"tooltip": "Save generated experimental design and its properties"
+	},
+	{
+		"id": 5,
+		"label": "Evaluate existing design",
+		"basic": true,
+		"standard": true,
+		"advanced": true,
+		"tooltip": "Evaluate an uploaded or previously generated experimental design"
+	},
+	{
+		"id": 6,
+		"label": "Choice task formatting",
+		"basic": true,
+		"standard": true,
+		"advanced": true,
+		"tooltip": "Visualise and Inspect choice tasks as how they appear in a survey"
+	},
+	{
+		"id": 7,
+		"label": "Unredacted experimental design output",
+		"basic": false,
+		"standard": true,
+		"advanced": true,
+		"tooltip": "Complete experimental design output is available"
+	},
+	{
+		"id": 8,
+		"label": "Maximum number of columns designs",
+		"basic": "Unlimited",
+		"standard": "Unlimited",
+		"advanced": "Unlimited",
+		"tooltip": "A design is associated with a choice experiment"
+	},
+	{
+		"id": 9,
+		"label": "Maximum number of alternatives",
+		"basic": "Unlimited",
+		"standard": "Unlimited",
+		"advanced": "Unlimited",
+		"tooltip": "Each alternative represents a choice option in the choice experiment"
+	},
+	{
+		"id": 10,
+		"label": "Maximum number of attributes",
+		"basic": "Unlimited",
+		"standard": "Unlimited",
+		"advanced": "Unlimited",
+		"tooltip": "Each attribute represents a characteristic of an alternative in the choice experiment"
+	},
+	{
+		"id": 11,
+		"label": "Maximum number of rows in design",
+		"basic": "10,000",
+		"standard": "10,000",
+		"advanced": "10,000",
+		"tooltip": "Each row represents a different choice task in the choice experiment"
+	},
+	{
+		"id": 12,
+		"label": "Full factorial",
+		"basic": true,
+		"standard": true,
+		"advanced": true,
+		"tooltip": "Design with all possible or allowable choice tasks"
+	},
+	{
+		"id": 13,
+		"label": "Random selection",
+		"basic": true,
+		"standard": true,
+		"advanced": true,
+		"tooltip": "Design with arbitrary combinations of pre-defined attribute levels in each choice task"
+	},
+	{
+		"id": 14,
+		"label": "Orthogonal",
+		"basic": true,
+		"standard": true,
+		"advanced": true,
+		"tooltip": "Design with orthogonal attribute levels, optionally with minimum overlap"
+	},
+	{
+		"id": 15,
+		"label": "Dominance checks",
+		"basic": true,
+		"standard": true,
+		"advanced": true,
+		"tooltip": "Automatically avoid dominant alternatives in design (except for orthogonal designs)"
+	},
+	{
+		"id": 16,
+		"label": "Efficient with local priors",
+		"basic": true,
+		"standard": true,
+		"advanced": true,
+		"tooltip": "Design that captures maximum information assuming local fixed priors "
+	},
+	{
+		"id": 17,
+		"label": "Efficient with Bayesian priors",
+		"basic": false,
+		"standard": false,
+		"advanced": true,
+		"tooltip": "Design that captures maximum information assuming Bayesian priors (normally or uniformly distributed)"
+	},
+	{
+		"id": 18,
+		"label": "Used-defined constraints",
+		"basic": true,
+		"standard": true,
+		"advanced": true,
+		"tooltip": "Apply if-then, reject, or require constraints to make choice tasks more realistic"
+	},
+	{
+		"id": 19,
+		"label": "Pivot designs",
+		"basic": false,
+		"standard": false,
+		"advanced": true,
+		"tooltip": "Create agent-specific experimental designs around reference levels"
+	},
+	{
+		"id": 20,
+		"label": "Designs with covariates",
+		"basic": false,
+		"standard": false,
+		"advanced": true,
+		"tooltip": "Create experimental designs for different population segments"
+	},
+	{
+		"id": 21,
+		"label": "External candidate set",
+		"basic": false,
+		"standard": false,
+		"advanced": true,
+		"tooltip": "Consider a user-created set of feasible choice tasks in the modified Fedorov algorithm"
+	},
+	{
+		"id": 22,
+		"label": "Designs for mixed logit",
+		"basic": false,
+		"standard": false,
+		"advanced": true,
+		"tooltip": "Evaluate experimental designs for estimating a random parameter or error component model"
+	},
+	{
+		"id": 23,
+		"label": "Partial profiles",
+		"basic": false,
+		"standard": false,
+		"advanced": true,
+		"tooltip": "Generate choice tasks with attribute level overlap or showing only a subset of attributes"
+	},
+	{
+		"id": 24,
+		"label": "Partial choice sets",
+		"basic": false,
+		"standard": false,
+		"advanced": true,
+		"tooltip": "Generate choice tasks showing only a subset of alternatives"
+	},
+	{
+		"id": 25,
+		"label": "Model averaging designs",
+		"basic": false,
+		"standard": false,
+		"advanced": true,
+		"tooltip": "Optimise a design for multiple models simultaneously"
+	},
+	{
+		"id": 26,
+		"label": "Parallel design search",
+		"basic": false,
+		"standard": false,
+		"advanced": true,
+		"tooltip": "Run up to 3 scripts simultaneously"
+	}
+]

@@ -1,0 +1,358 @@
+{
+  "key": "plugin_content_manager_configuration_content_types::api::experiment.experiment",
+  "value": {
+    "uid": "api::experiment.experiment",
+    "settings": {
+      "bulkable": true,
+      "filterable": true,
+      "searchable": true,
+      "pageSize": 10,
+      "mainField": "name",
+      "defaultSortBy": "name",
+      "defaultSortOrder": "ASC"
+    },
+    "metadatas": {
+      "id": {
+        "edit": {},
+        "list": {
+          "label": "id",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "status": {
+        "edit": {
+          "label": "status",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "status",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "favourite": {
+        "edit": {
+          "label": "favourite",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "favourite",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "script": {
+        "edit": {
+          "label": "script",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "script",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "parent": {
+        "edit": {
+          "label": "parent",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true,
+          "mainField": "name"
+        },
+        "list": {
+          "label": "parent",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "logs": {
+        "edit": {
+          "label": "logs",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true,
+          "mainField": "type"
+        },
+        "list": {
+          "label": "logs",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "results": {
+        "edit": {
+          "label": "results",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true,
+          "mainField": "id"
+        },
+        "list": {
+          "label": "results",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "folder": {
+        "edit": {
+          "label": "folder",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true,
+          "mainField": "name"
+        },
+        "list": {
+          "label": "folder",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "name": {
+        "edit": {
+          "label": "name",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "name",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "evaluation": {
+        "edit": {
+          "label": "evaluation",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "evaluation",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "invalidDesigns": {
+        "edit": {
+          "label": "invalidDesigns",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "invalidDesigns",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "scriptStartTime": {
+        "edit": {
+          "label": "scriptStartTime",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "scriptStartTime",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "scriptEndTime": {
+        "edit": {
+          "label": "scriptEndTime",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "scriptEndTime",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "type": {
+        "edit": {
+          "label": "type",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "type",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "format": {
+        "edit": {
+          "label": "format",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "format",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "sort": {
+        "edit": {
+          "label": "sort",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "sort",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "createdAt": {
+        "edit": {
+          "label": "createdAt",
+          "description": "",
+          "placeholder": "",
+          "visible": false,
+          "editable": true
+        },
+        "list": {
+          "label": "createdAt",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "updatedAt": {
+        "edit": {
+          "label": "updatedAt",
+          "description": "",
+          "placeholder": "",
+          "visible": false,
+          "editable": true
+        },
+        "list": {
+          "label": "updatedAt",
+          "searchable": true,
+          "sortable": true
+        }
+      }
+    },
+    "layouts": {
+      "list": [
+        "id",
+        "status",
+        "favourite",
+        "parent"
+      ],
+      "edit": [
+        [
+          {
+            "name": "status",
+            "size": 6
+          },
+          {
+            "name": "favourite",
+            "size": 4
+          }
+        ],
+        [
+          {
+            "name": "script",
+            "size": 12
+          }
+        ],
+        [
+          {
+            "name": "parent",
+            "size": 6
+          },
+          {
+            "name": "logs",
+            "size": 6
+          }
+        ],
+        [
+          {
+            "name": "results",
+            "size": 6
+          },
+          {
+            "name": "folder",
+            "size": 6
+          }
+        ],
+        [
+          {
+            "name": "name",
+            "size": 6
+          },
+          {
+            "name": "evaluation",
+            "size": 4
+          }
+        ],
+        [
+          {
+            "name": "invalidDesigns",
+            "size": 4
+          },
+          {
+            "name": "scriptStartTime",
+            "size": 6
+          }
+        ],
+        [
+          {
+            "name": "scriptEndTime",
+            "size": 6
+          },
+          {
+            "name": "type",
+            "size": 6
+          }
+        ],
+        [
+          {
+            "name": "format",
+            "size": 12
+          }
+        ],
+        [
+          {
+            "name": "sort",
+            "size": 12
+          }
+        ]
+      ]
+    }
+  },
+  "type": "object",
+  "environment": null,
+  "tag": null
+}

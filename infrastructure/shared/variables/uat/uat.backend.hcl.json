@@ -1,0 +1,8 @@
+{
+	"workspaces": [
+		{
+			"name": "choic-uat-shared"
+		}
+	],
+	"organization": "choice-metrics"
+}

@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_format_formats",
+  "info": {
+    "displayName": "Format",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "attribute": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "rows": {
+      "displayName": "Format Row",
+      "type": "component",
+      "repeatable": true,
+      "component": "setting.format-row"
+    }
+  }
+}

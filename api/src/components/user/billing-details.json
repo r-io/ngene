@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_user_billing_details",
+  "info": {
+    "displayName": "Billing Details",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "business_name": {
+      "type": "string"
+    },
+    "business_number": {
+      "type": "string"
+    },
+    "purchasing_as_business": {
+      "type": "boolean"
+    }
+  }
+}

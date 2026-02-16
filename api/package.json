@@ -1,0 +1,57 @@
+{
+	"name": "api",
+	"private": true,
+	"version": "0.1.0",
+	"description": "Choice Metrics - Ngene API",
+	"scripts": {
+		"dev": "strapi develop",
+		"start": "strapi start",
+		"build": "strapi build",
+		"strapi": "strapi"
+	},
+	"dependencies": {
+		"@aws-sdk/client-ecs": "^3.714.0",
+		"@aws-sdk/client-s3": "^3.715.0",
+		"@aws-sdk/credential-providers": "^3.730.0",
+		"@strapi/plugin-i18n": "4.17.0",
+		"@strapi/plugin-users-permissions": "4.17.0",
+		"@strapi/provider-upload-aws-s3": "^4.8.1",
+		"@strapi/strapi": "4.17.0",
+		"@types/crypto-js": "^4.1.1",
+		"@types/handlebars": "^4.1.0",
+		"axios": "^1.2.0",
+		"bcryptjs": "^2.4.3",
+		"better-sqlite3": "9.6.0",
+		"crypto-js": "^4.1.1",
+		"handlebars": "^4.7.7",
+		"juice": "^9.1.0",
+		"mysql": "^2.18.1",
+		"node-xlsx": "^0.23.0",
+		"papaparse": "^5.4.1",
+		"react": "^18.0.0",
+		"react-dom": "^18.0.0",
+		"react-router-dom": "^5.2.0",
+		"strapi-plugin-config-sync": "^1.1.1",
+		"strapi-plugin-io": "^1.1.4",
+		"strapi-plugin-schemas-to-ts": "^1.2.0",
+		"strapi-plugin-soft-delete": "^0.9.3",
+		"strapi-provider-email-ses": "git+ssh://git@bitbucket.org/4mationtechnologies/strapi-provider-email-ses#cc192af5ce6c9787e28d06fc6c0206e4dbfac99f",
+		"stripe": "^17.7.0",
+		"styled-components": "^5.2.1"
+	},
+	"author": {
+		"name": "4Mation Technologies"
+	},
+	"strapi": {
+		"uuid": "1d255178-425a-40e1-a535-cb1bd1626697"
+	},
+	"engines": {
+		"node": ">=18.x.x",
+		"npm": ">=6.0.0"
+	},
+	"license": "MIT",
+	"devDependencies": {
+		"ts-node": "^10.9.1"
+	},
+	"packageManager": "yarn@4.5.0"
+}

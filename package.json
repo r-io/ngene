@@ -1,0 +1,10 @@
+{
+	"scripts": {
+		"dev": "concurrently --kill-others \"cd frontend && npm run dev\" \"cd api && npm run dev\"",
+		"setup": "concurrently \"cd frontend && npm i\" \"cd api && npm i\""
+	},
+	"devDependencies": {
+		"concurrently": "^7.3.0"
+	},
+	"packageManager": "yarn@4.5.0"
+}

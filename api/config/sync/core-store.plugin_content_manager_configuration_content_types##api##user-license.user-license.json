@@ -1,0 +1,244 @@
+{
+  "key": "plugin_content_manager_configuration_content_types::api::user-license.user-license",
+  "value": {
+    "uid": "api::user-license.user-license",
+    "settings": {
+      "bulkable": true,
+      "filterable": true,
+      "searchable": true,
+      "pageSize": 10,
+      "mainField": "license_number",
+      "defaultSortBy": "license_number",
+      "defaultSortOrder": "ASC"
+    },
+    "metadatas": {
+      "id": {
+        "edit": {},
+        "list": {
+          "label": "id",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "account_license": {
+        "edit": {
+          "label": "account_license",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true,
+          "mainField": "id"
+        },
+        "list": {
+          "label": "account_license",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "start_date": {
+        "edit": {
+          "label": "start_date",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "start_date",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "expiry_date": {
+        "edit": {
+          "label": "expiry_date",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "expiry_date",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "license_number": {
+        "edit": {
+          "label": "license_number",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "license_number",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "license_name": {
+        "edit": {
+          "label": "license_name",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "license_name",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "admin": {
+        "edit": {
+          "label": "admin",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true,
+          "mainField": "username"
+        },
+        "list": {
+          "label": "admin",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "member": {
+        "edit": {
+          "label": "member",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true,
+          "mainField": "username"
+        },
+        "list": {
+          "label": "member",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "school_name": {
+        "edit": {
+          "label": "school_name",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "school_name",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "payment_intent": {
+        "edit": {
+          "label": "payment_intent",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "payment_intent",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "createdAt": {
+        "edit": {
+          "label": "createdAt",
+          "description": "",
+          "placeholder": "",
+          "visible": false,
+          "editable": true
+        },
+        "list": {
+          "label": "createdAt",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "updatedAt": {
+        "edit": {
+          "label": "updatedAt",
+          "description": "",
+          "placeholder": "",
+          "visible": false,
+          "editable": true
+        },
+        "list": {
+          "label": "updatedAt",
+          "searchable": true,
+          "sortable": true
+        }
+      }
+    },
+    "layouts": {
+      "edit": [
+        [
+          {
+            "name": "account_license",
+            "size": 6
+          },
+          {
+            "name": "start_date",
+            "size": 4
+          }
+        ],
+        [
+          {
+            "name": "expiry_date",
+            "size": 4
+          }
+        ],
+        [
+          {
+            "name": "license_number",
+            "size": 6
+          },
+          {
+            "name": "license_name",
+            "size": 6
+          }
+        ],
+        [
+          {
+            "name": "admin",
+            "size": 6
+          }
+        ],
+        [
+          {
+            "name": "school_name",
+            "size": 6
+          },
+          {
+            "name": "member",
+            "size": 6
+          }
+        ],
+        [
+          {
+            "name": "payment_intent",
+            "size": 6
+          }
+        ]
+      ],
+      "list": [
+        "id",
+        "account_license",
+        "start_date",
+        "expiry_date",
+        "license_number"
+      ]
+    }
+  },
+  "type": "object",
+  "environment": null,
+  "tag": null
+}

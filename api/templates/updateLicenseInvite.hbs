@@ -1,0 +1,67 @@
+<html lang='en'>
+	<head>
+		<meta charset='UTF-8' />
+		<meta http-equiv='X-UA-Compatible' content='IE=edge' />
+		<meta http-equiv='Content-Type' content='text/html; charset=utf-8' />
+		<meta name='viewport' content='width=device-width' />
+		<link
+			href='https://fonts.googleapis.com/css?family=Lato:300,400,700|Teko:500'
+			rel='stylesheet'
+		/>
+		<title>{{subject}}</title>
+	</head>
+
+	<div class='bg-white body'>
+		<table
+			align='center'
+			class='container header float-center'
+			style='margin:0 auto;background:#fff;border-collapse:collapse;border-spacing:0;float:none;margin:0 auto;padding:0 8px; padding-top: 24px;vertical-align:top;width:800px'
+		>
+			<tbody>
+				<tr>
+					<td>
+						<table class='table'>
+							<tbody>
+								<tr>
+									<td class='pt-4'>
+										<p>Dear {{firstName}},</p>
+										<br />
+										<p>
+											You have been invited to join
+											{{adminFirstName}}
+											{{adminLastName}}&apos;s Ngene license.
+										</p>
+										<p>
+											Please confirm if you would like to accept the invite or
+											not.
+										</p>
+										<br />
+										<p>
+											<a href='{{{confirmationURL}}}&accepted=true'>
+												Accept
+											</a>
+										</p>
+										<p>
+											<a href='{{{confirmationURL}}}'>
+												Do not accept
+											</a>
+										</p>
+										<br />
+										<p>
+											Regards,
+										</p>
+										<p>
+											The ChoiceMetrics Team
+										</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+						<br />
+					</td>
+				</tr>
+			</tbody>
+
+		</table>
+	</div>
+</html>

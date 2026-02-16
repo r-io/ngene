@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_experiment_format_rows",
+  "info": {
+    "displayName": "Format Row",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "value": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    }
+  }
+}

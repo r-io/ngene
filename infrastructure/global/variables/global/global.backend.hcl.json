@@ -1,0 +1,8 @@
+{
+	"workspaces": [
+		{
+			"name": "global"
+		}
+	],
+	"organization": "choice-metrics"
+}

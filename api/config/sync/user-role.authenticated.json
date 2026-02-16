@@ -1,0 +1,184 @@
+{
+  "name": "Authenticated",
+  "description": "Default role given to authenticated user.",
+  "type": "authenticated",
+  "permissions": [
+    {
+      "action": "api::checkout.checkout.checkForExpiringBasicLicenses"
+    },
+    {
+      "action": "api::checkout.checkout.generate"
+    },
+    {
+      "action": "api::checkout.checkout.generateCustom"
+    },
+    {
+      "action": "api::checkout.checkout.success"
+    },
+    {
+      "action": "api::demo-experiment.demo-experiment.find"
+    },
+    {
+      "action": "api::demo-experiment.demo-experiment.findOne"
+    },
+    {
+      "action": "api::demo-folder.demo-folder.find"
+    },
+    {
+      "action": "api::demo-folder.demo-folder.findOne"
+    },
+    {
+      "action": "api::demo-project.demo-project.duplicate"
+    },
+    {
+      "action": "api::demo-project.demo-project.find"
+    },
+    {
+      "action": "api::demo-project.demo-project.findOne"
+    },
+    {
+      "action": "api::experiment-folder.experiment-folder.create"
+    },
+    {
+      "action": "api::experiment-folder.experiment-folder.createFolder"
+    },
+    {
+      "action": "api::experiment-folder.experiment-folder.delete"
+    },
+    {
+      "action": "api::experiment-folder.experiment-folder.deleteFolder"
+    },
+    {
+      "action": "api::experiment-folder.experiment-folder.find"
+    },
+    {
+      "action": "api::experiment-folder.experiment-folder.findOne"
+    },
+    {
+      "action": "api::experiment-folder.experiment-folder.renameFolder"
+    },
+    {
+      "action": "api::experiment-folder.experiment-folder.update"
+    },
+    {
+      "action": "api::experiment-result.experiment-result.create"
+    },
+    {
+      "action": "api::experiment-result.experiment-result.delete"
+    },
+    {
+      "action": "api::experiment-result.experiment-result.find"
+    },
+    {
+      "action": "api::experiment-result.experiment-result.findOne"
+    },
+    {
+      "action": "api::experiment-result.experiment-result.getProperty"
+    },
+    {
+      "action": "api::experiment-result.experiment-result.update"
+    },
+    {
+      "action": "api::experiment.experiment.activeSearches"
+    },
+    {
+      "action": "api::experiment.experiment.create"
+    },
+    {
+      "action": "api::experiment.experiment.createDefault"
+    },
+    {
+      "action": "api::experiment.experiment.delete"
+    },
+    {
+      "action": "api::experiment.experiment.duplicate"
+    },
+    {
+      "action": "api::experiment.experiment.find"
+    },
+    {
+      "action": "api::experiment.experiment.findOne"
+    },
+    {
+      "action": "api::experiment.experiment.getExperimentNamesByFolderId"
+    },
+    {
+      "action": "api::experiment.experiment.latest"
+    },
+    {
+      "action": "api::experiment.experiment.loadSetting"
+    },
+    {
+      "action": "api::experiment.experiment.rename"
+    },
+    {
+      "action": "api::experiment.experiment.toggleFavourite"
+    },
+    {
+      "action": "api::experiment.experiment.update"
+    },
+    {
+      "action": "api::experiment.experiment.updateSetting"
+    },
+    {
+      "action": "api::log.log.create"
+    },
+    {
+      "action": "api::log.log.evaluation"
+    },
+    {
+      "action": "api::log.log.find"
+    },
+    {
+      "action": "api::log.log.findOne"
+    },
+    {
+      "action": "api::project.project.create"
+    },
+    {
+      "action": "api::project.project.find"
+    },
+    {
+      "action": "api::project.project.findOne"
+    },
+    {
+      "action": "api::project.project.openFile"
+    },
+    {
+      "action": "api::user-license.user-license.createLicense"
+    },
+    {
+      "action": "api::user-license.user-license.find"
+    },
+    {
+      "action": "api::user-license.user-license.findOne"
+    },
+    {
+      "action": "api::user-license.user-license.getMemberByEmail"
+    },
+    {
+      "action": "api::user-license.user-license.inviteUser"
+    },
+    {
+      "action": "api::user-license.user-license.leaveTeam"
+    },
+    {
+      "action": "api::user-license.user-license.removeUser"
+    },
+    {
+      "action": "plugin::users-permissions.auth.changePassword"
+    },
+    {
+      "action": "plugin::users-permissions.auth.forgotPassword"
+    },
+    {
+      "action": "plugin::users-permissions.auth.resetPassword"
+    },
+    {
+      "action": "plugin::users-permissions.user.me"
+    },
+    {
+      "action": "plugin::users-permissions.user.updateMe"
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+image: hashicorp/terraform:1.2.4
+
+definitions:
+  services:
+    docker:
+      memory: 7128
+  steps:
+    ###########################################
+    # Infrastructure Definitions
+    ###########################################
+    # -- Global: Resources used by all apps in all environments
+    - step: &global-tf-plan
+        name: Plan global infrastructure
+        image: hashicorp/terraform:1.2.4
+        script:
+          - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+          - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+          - export AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION
+          - cd $BITBUCKET_CLONE_DIR/infrastructure/global
+          - terraform init -backend-config="token=$TERRAFORM_TOKEN" -backend-config=variables/global/global.backend.hcl.json
+          - terraform plan -out=plan/plan-global-$BITBUCKET_BUILD_NUMBER.zip -var-file="variables/global/global.tfvars"
+        artifacts:
+          - infrastructure/**
+    - step: &global-tf-apply
+        name: Apply global infrastructure
+        image: hashicorp/terraform:1.2.4
+        trigger: manual
+        script:
+          - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+          - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+          - export AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION
+          - cd $BITBUCKET_CLONE_DIR/infrastructure/global
+          - terraform apply -input=false -auto-approve plan/plan-global-$BITBUCKET_BUILD_NUMBER.zip
+        artifacts:
+          - infrastructure/**
+    # -- End Global
+    # -- Shared (UAT|PRODUCTION): Resources used by all apps in a single environment
+    - step: &uat-shared-tf-plan
+        name: Plan shared infrastructure (UAT)
+        image: hashicorp/terraform:1.2.4
+        script:
+          - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+          - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+          - export AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION
+          - cd $BITBUCKET_CLONE_DIR/infrastructure/shared
+          - terraform init -backend-config="token=$TERRAFORM_TOKEN" -backend-config=variables/uat/uat.backend.hcl.json
+          - terraform plan -out=plan/plan-uat-shared-$BITBUCKET_BUILD_NUMBER.zip -var-file="variables/uat/uat.tfvars"
+        artifacts:
+          - infrastructure/**
+    - step: &uat-shared-tf-apply
+        name: Apply shared infrastructure (UAT)
+        image: hashicorp/terraform:1.2.4
+        trigger: manual
+        script:
+          - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+          - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+          - export AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION
+          - cd $BITBUCKET_CLONE_DIR/infrastructure/shared
+          - terraform apply -input=false -auto-approve plan/plan-uat-shared-$BITBUCKET_BUILD_NUMBER.zip
+        artifacts:
+          - infrastructure/**
+    - step: &production-shared-tf-plan
+        name: Plan shared infrastructure (PRODUCTION)
+        image: hashicorp/terraform:1.2.4
+        script:
+          - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+          - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+          - export AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION
+          - cd $BITBUCKET_CLONE_DIR/infrastructure/shared
+          - terraform init -backend-config="token=$TERRAFORM_TOKEN" -backend-config=variables/production/production.backend.hcl.json
+          - terraform plan -out=plan/plan-production-shared-$BITBUCKET_BUILD_NUMBER.zip -var-file="variables/production/production.tfvars"
+        artifacts:
+          - infrastructure/**
+    - step: &production-shared-tf-apply
+        name: Apply shared infrastructure (PRODUCTION)
+        image: hashicorp/terraform:1.2.4
+        trigger: manual
+        script:
+          - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+          - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+          - export AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION
+          - cd $BITBUCKET_CLONE_DIR/infrastructure/shared
+          - terraform apply -input=false -auto-approve plan/plan-production-shared-$BITBUCKET_BUILD_NUMBER.zip
+        artifacts:
+          - infrastructure/**
+    # -- End Shared (UAT|PRODUCTION)
+    # -- Application (UAT|PRODUCTION): Resoucres for a single application in a single environment
+    - step: &uat-app-tf-plan
+        name: Plan Application infrastructure (UAT)
+        image: hashicorp/terraform:1.2.4
+        script:
+          - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+          - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+          - export AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION
+          - cd $BITBUCKET_CLONE_DIR/infrastructure/application
+          - terraform init -backend-config="token=$TERRAFORM_TOKEN" -backend-config=variables/uat/uat.backend.hcl.json
+          - terraform plan -out=plan/plan-uat-$BITBUCKET_BUILD_NUMBER.zip -var-file="variables/uat/uat.tfvars"
+        artifacts:
+          - infrastructure/**
+    - step: &uat-app-tf-apply
+        name: Apply Application infrastructure (UAT)
+        image: hashicorp/terraform:1.2.4
+        trigger: manual
+        script:
+          - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+          - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+          - export AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION
+          - cd $BITBUCKET_CLONE_DIR/infrastructure/application
+          - terraform apply -input=false -auto-approve plan/plan-uat-$BITBUCKET_BUILD_NUMBER.zip
+        artifacts:
+          - infrastructure/**
+    - step: &production-app-tf-plan
+        name: Plan Application infrastructure (PRODUCTION)
+        image: hashicorp/terraform:1.2.4
+        script:
+          - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+          - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+          - export AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION
+          - cd $BITBUCKET_CLONE_DIR/infrastructure/application
+          - terraform init -backend-config="token=$TERRAFORM_TOKEN" -backend-config=variables/production/production.backend.hcl.json
+          - terraform plan -out=plan/plan-production-$BITBUCKET_BUILD_NUMBER.zip -var-file="variables/production/production.tfvars"
+        artifacts:
+          - infrastructure/**
+    - step: &production-app-tf-apply
+        name: Apply Application infrastructure (PRODUCTION)
+        image: hashicorp/terraform:1.2.4
+        trigger: manual
+        script:
+          - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+          - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+          - export AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION
+          - cd $BITBUCKET_CLONE_DIR/infrastructure/application
+          - terraform apply -input=false -auto-approve plan/plan-production-$BITBUCKET_BUILD_NUMBER.zip
+        artifacts:
+          - infrastructure/**
+    - step: &production-retool-tf-plan
+        name: Plan reTool infrastructure (PRODUCTION)
+        image: hashicorp/terraform:1.2.4
+        script:
+          - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+          - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+          - export AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION
+          - cd $BITBUCKET_CLONE_DIR/infrastructure/retool
+          - terraform init -backend-config="token=$TERRAFORM_TOKEN" -backend-config=variables/production/production.backend.hcl.json
+          - terraform plan -out=plan/plan-production-$BITBUCKET_BUILD_NUMBER.zip -var-file="variables/production/production.tfvars"
+        artifacts:
+          - infrastructure/**
+    - step: &production-retool-tf-apply
+        name: Apply reTool infrastructure (PRODUCTION)
+        image: hashicorp/terraform:1.2.4
+        trigger: manual
+        script:
+          - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+          - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+          - export AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION
+          - cd $BITBUCKET_CLONE_DIR/infrastructure/retool
+          - terraform apply -input=false -auto-approve plan/plan-production-$BITBUCKET_BUILD_NUMBER.zip
+        artifacts:
+          - infrastructure/**
+    ###########################################
+    # End Infrastructure Definitions
+    ###########################################
+
+    ###########################################
+    # Application Deploy
+    ###########################################
+    - step: &uat-build-backend-ui
+        name: Build Backend UI (UAT)
+        image: node:20.18.1
+        caches:
+          - node
+        script:
+          - cd api
+          - corepack enable
+          - yarn set version 4.5.0
+          - yarn install --immutable
+          - NODE_ENVIRONMENT=production PUBLIC_URL=https://uat-api.choice.teamfrostbite.com yarn build
+        artifacts:
+          - 'api/dist/**'
+    - step: &production-build-backend-ui
+        name: Build Backend UI (PRODUCTION)
+        image: node:20.18.1
+        caches:
+          - node
+        script:
+          - cd api
+          - corepack enable
+          - yarn set version 4.5.0
+          - yarn install --immutable
+          - NODE_ENVIRONMENT=production PUBLIC_URL=https://api.choice.teamfrostbite.com yarn build
+        artifacts:
+          - 'api/dist/**'
+    - step: &uat-build-frontend
+        name: Build Frontend (UAT)
+        image: node:20.18.1
+        caches:
+          - node
+        script:
+          - cd frontend
+          - corepack enable
+          - yarn set version 4.5.0
+          - cp .env.uat .env
+          - yarn install --immutable
+        artifacts:
+          - frontend/out/**
+    - step: &production-build-frontend
+        name: Build Frontend (PRODUCTION)
+        image: node:20.18.1
+        caches:
+          - node
+        script:
+          - cd frontend
+          - corepack enable
+          - yarn set version 4.5.0
+          - cp .env.prod .env
+          - yarn install --immutable
+        artifacts:
+          - frontend/out/**
+    - step: &uat-deploy
+        name: Deploy Application (UAT)
+        image: python:3.7.4-alpine3.10
+        services:
+          - docker
+        caches:
+          - pip
+        size: 2x  
+        script:
+          - pip3 install awscli
+          - pip3 install 'ecs-deploy==1.11.1'
+          - IMAGE_TAG=latest
+          - ECR_REGISTRY="$AWS_ACCOUNT_ID.dkr.ecr.ap-southeast-2.amazonaws.com"
+          - ECR_REPOSITORY="uat-$APPLICATION_NAME-repository"
+          - aws configure set aws_access_key_id "${AWS_ACCESS_KEY_ID}"
+          - aws configure set aws_secret_access_key "${AWS_SECRET_ACCESS_KEY}"
+          - aws ecr get-login-password --region ap-southeast-2 | docker login --username AWS --password-stdin $ECR_REGISTRY/$ECR_REPOSITORY
+          - docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:latest --build-arg SSH_PRIVATE_KEY="`cat /opt/atlassian/pipelines/agent/data/id_rsa`" -f api/env/container/Dockerfile .
+          - docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+          - ecs deploy "uat-$APPLICATION_NAME-ecs-cluster" "uat-$APPLICATION_NAME-ecs-service" --image uat-$APPLICATION_NAME-fargate-container $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG --region ap-southeast-2 --timeout 2400
+          - ecs deploy "uat-$APPLICATION_NAME-scheduler-ecs-cluster" "uat-$APPLICATION_NAME-scheduler-ecs-service" --image uat-$APPLICATION_NAME-scheduler-fargate-container $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG --region ap-southeast-2 --timeout 2400
+    - step: &production-deploy
+        name: Deploy Application (Production)
+        image: python:3.7.4-alpine3.10
+        services:
+          - docker
+        caches:
+          - pip
+        size: 2x
+        script:
+          - pip3 install awscli
+          - pip3 install 'ecs-deploy==1.11.1'
+          - IMAGE_TAG=latest
+          - ECR_REGISTRY="$AWS_ACCOUNT_ID.dkr.ecr.ap-southeast-2.amazonaws.com"
+          - ECR_REPOSITORY="production-$APPLICATION_NAME-repository"
+          - aws configure set aws_access_key_id "${AWS_ACCESS_KEY_ID}"
+          - aws configure set aws_secret_access_key "${AWS_SECRET_ACCESS_KEY}"
+          - aws ecr get-login-password --region ap-southeast-2 | docker login --username AWS --password-stdin $ECR_REGISTRY/$ECR_REPOSITORY
+          - docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:latest --build-arg SSH_PRIVATE_KEY="`cat /opt/atlassian/pipelines/agent/data/id_rsa`" -f api/env/container/Dockerfile .
+          - docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+          - ecs deploy "production-$APPLICATION_NAME-ecs-cluster" "production-$APPLICATION_NAME-ecs-service" --image production-$APPLICATION_NAME-fargate-container $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG --region ap-southeast-2 --timeout 2400
+          - ecs deploy "production-$APPLICATION_NAME-scheduler-ecs-cluster" "production-$APPLICATION_NAME-scheduler-ecs-service" --image production-$APPLICATION_NAME-scheduler-fargate-container $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG --region ap-southeast-2 --timeout 2400
+    - step: &uat-vercel-deploy
+        name: Deploy Vercel (UAT)
+        image: node:20.18.1
+        caches:
+          - node
+        script:
+          - npm install --global vercel
+          - vercel pull --yes --environment=preview --scope=frostbite --token=${VERCEL_TOKEN}
+          - vercel build --scope=frostbite --token=${VERCEL_TOKEN}
+          - vercel deploy --prebuilt --scope=frostbite --token=${VERCEL_TOKEN}
+          - vercel alias https://ngene-rio-4-frostbite.vercel.app uat.ngene.choice.teamfrostbite.com --scope=frostbite --token=${VERCEL_TOKEN}
+
+    ###########################################
+    # End Application Deploy
+    ##########################################
+
+pipelines:
+  pull-requests:
+    '**':
+      - parallel:
+          - step: *global-tf-plan
+          - step: *uat-shared-tf-plan
+          - step: *production-shared-tf-plan
+          - step: *uat-app-tf-plan
+          - step: *production-app-tf-plan
+          - step: *uat-build-backend-ui
+  branches:
+    uat:
+      - step: *uat-vercel-deploy
+      - step: *uat-build-backend-ui
+      - step: *uat-deploy
+  custom:
+    ###########################################
+    # Infrastructure Pipelines
+    ###########################################
+    global-shared-infrastructure:
+      - parallel:
+          - step: *global-tf-plan
+          - step: *uat-shared-tf-plan
+          - step: *production-shared-tf-plan
+      - step: *global-tf-apply
+      - step: *uat-shared-tf-apply
+      - step: *production-shared-tf-apply
+    uat-application-infrastructure:
+      - step: *uat-app-tf-plan
+      - step: *uat-app-tf-apply
+    production-application-infrastructure:
+      - step: *production-app-tf-plan
+      - step: *production-app-tf-apply
+    production-retool-infrastructure:
+      - step: *production-retool-tf-plan
+      - step: *production-retool-tf-apply
+    ###########################################
+    # End Infrastructure Pipelines
+    ###########################################
+
+    ###########################################
+    # Application Pipelines
+    ###########################################
+    uat-deploy:
+      - parallel:
+          - step: *uat-vercel-deploy
+          - step: *uat-build-backend-ui
+      - step: *uat-deploy
+    uat-frontend-deploy:
+      - step: *uat-vercel-deploy
+    production-deploy:
+      - parallel:
+          - step: *production-build-backend-ui
+      - step: *production-deploy
+    ###########################################
+    # End Application Pipelines
+    ###########################################
